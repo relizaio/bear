@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build And Submit BEAR Backend Release to ReARM
-        uses: relizaio/rearm-docker-action@a2d6978bea42cc6d707515bb927f0c693427fe58 # v1.10.0
+        uses: relizaio/rearm-docker-action@7d6eb4703cca27b89d048203e06a34da7fa882a5 # v1.16.0
         with:
           registry_username: ${{ secrets.DOCKER_LOGIN }}
           registry_password: ${{ secrets.DOCKER_TOKEN }}
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build And Submit BEAR Helm Chart to ReARM
-        uses: relizaio/rearm-helm-action@670ae40fd77b1892194ca8f4ffb7d86a403ef52e # v1.7.2
+        uses: relizaio/rearm-helm-action@b21fb57f7ee6ffe89ad1744ee81bb33ae43b9c4e # v1.13.0
         with:
           registry_username: ${{ secrets.DOCKER_LOGIN }}
           registry_password: ${{ secrets.DOCKER_TOKEN }}
