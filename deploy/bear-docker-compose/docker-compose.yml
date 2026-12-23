@@ -48,7 +48,7 @@ services:
         'migrate'
       ]
     volumes:
-      - ./bear-backend-migrations:/flyway/sql
+      - ../../backend/migrations:/flyway/sql:ro
 volumes:
   bear-postgres-data:
     driver: local 
