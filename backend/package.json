@@ -49,6 +49,17 @@
   "overrides": {
     "@apollo/server-plugin-landing-page-graphql-playground": {
       "@apollo/server": "$@apollo/server"
+    },
+    "@nestjs/graphql": {
+      "@graphql-tools/utils": "^12.1.0",
+      "ws": "^8.23.0",
+      "subscriptions-transport-ws": {
+        "ws": "^7.5.15"
+      }
+    },
+    "glob": "^14.0.9",
+    "test-exclude": {
+      "minimatch": "^11.0.13"
     }
   },
   "jest": {

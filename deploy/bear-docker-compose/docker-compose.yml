@@ -22,7 +22,7 @@ services:
         parallelism: 1
         delay: 10s
   bear-postgresql:
-    image: postgres:17.4-alpine3.21
+    image: postgres:17.12-alpine3.25@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     ports:
      - "5443:5432"
     environment:
@@ -34,7 +34,7 @@ services:
     volumes:
       - "bear-postgres-data:/var/lib/postgresql/data"
   bear-postgres-init:
-    image: 'flyway/flyway:11-alpine'
+    image: 'flyway/flyway:13.15.0-alpine@sha256:56ecd1448d433845255ef64c7f467bc549c6ede036dcdd25761e8b1f6598662d'
     restart: on-failure
     depends_on:
       - bear-postgresql

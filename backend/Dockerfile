@@ -1,4 +1,4 @@
-FROM node:24.20.0-alpine3.23@sha256:0388af2af070cd4736a1567cfed02469ba117848845b4165d87a333edb53d2ca AS builder
+FROM node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS builder
 RUN mkdir /app
 WORKDIR /app
 COPY package*.json ./
@@ -11,13 +11,13 @@ RUN npm test
 # Reduce to production dependencies for the runtime image (lockfile-exact)
 RUN npm ci --omit=dev --ignore-scripts
 
-FROM node:24.20.0-alpine3.23@sha256:0388af2af070cd4736a1567cfed02469ba117848845b4165d87a333edb53d2ca AS package
+FROM node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS package
 ARG CI_ENV=noci
 ARG GIT_COMMIT=git_commit_undefined
 ARG GIT_BRANCH=git_branch_undefined
 ARG VERSION=not_versioned
-# Pick up Alpine security fixes newer than the base image (e.g. openssl)
-RUN apk upgrade --no-cache libcrypto3 libssl3
+# Pick up Alpine security fixes newer than the base image (openssl, busybox)
+RUN apk upgrade --no-cache libcrypto3 libssl3 busybox busybox-binsh ssl_client
 # The runtime only executes node; drop the bundled npm and yarn toolchains
 # so their vendored dependencies stop surfacing in image scans
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
